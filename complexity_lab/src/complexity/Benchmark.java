@@ -19,12 +19,6 @@ public class Benchmark {
         Object run();
     }
 
-    /**
-     * Измеряет время выполнения задачи:
-     * 1) прогрев (WARMUP_RUNS),
-     * 2) MEASURE_RUNS замеров через System.nanoTime(),
-     * 3) возврат массива отдельных значений и среднего.
-     */
     static double[] measure(Measurable task) {
         // Прогрев
         for (int i = 0; i < WARMUP_RUNS; i++) task.run();
@@ -85,10 +79,7 @@ public class Benchmark {
             printRow(n, times);
         }
 
-        // ============================================================
-        // Задание 2. Бинарный поиск — O(log N)
-        // Три случая: первый элемент, случайный, отсутствующий
-        // ============================================================
+        // Задание 2. Бинарный поиск — O(log N),(Три случая: первый элемент, случайный, отсутствующий)
         printHeader("Задание 2. Бинарный поиск (гипотеза O(log N)) — первый элемент");
         for (int n : SIZES) {
             int[] arr = Algorithms.generateSorted(n, rnd);
@@ -113,9 +104,7 @@ public class Benchmark {
             printRow(n, times);
         }
 
-        // ============================================================
         // Задание 3. Линейный поиск — O(N)
-        // ============================================================
         printHeader("Задание 3. Линейный поиск (гипотеза O(N)) — первый элемент (лучший)");
         for (int n : SIZES) {
             int[] arr = Algorithms.generateRandom(n, rnd);
@@ -140,9 +129,7 @@ public class Benchmark {
             printRow(n, times);
         }
 
-        // ============================================================
         // Задание 4. Подсчёт элементов, превышающих target — O(N)
-        // ============================================================
         printHeader("Задание 4. Подсчёт элементов > target — все соответствуют (target = MIN)");
         for (int n : SIZES) {
             int[] arr = Algorithms.generateRandom(n, rnd);
@@ -167,9 +154,7 @@ public class Benchmark {
             printRow(n, times);
         }
 
-        // ============================================================
         // Задание 5. Самостоятельно: поиск максимума — O(N)
-        // ============================================================
         printHeader("Задание 5. Поиск максимума — возрастающий массив (лучший)");
         for (int n : SIZES) {
             int[] arr = Algorithms.generateAscending(n);
@@ -190,8 +175,5 @@ public class Benchmark {
             double[] times = measure(() -> Algorithms.findMax(arr));
             printRow(n, times);
         }
-
-        System.out.println();
-        System.out.println("Готово. Скопируйте таблицы в Excel для построения графиков.");
     }
 }
