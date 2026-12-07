@@ -5,7 +5,7 @@ import java.util.Random;
 
 public class Algorithms {
 
-    // ---------- 1. Доступ по индексу ----------
+    // 1. Доступ по индексу
     // Гипотеза: O(1)
     public static int accessByIndex(int[] arr, int[] indices) {
         int sum = 0;
@@ -15,7 +15,7 @@ public class Algorithms {
         return sum;
     }
 
-    // ---------- 2. Бинарный поиск ----------
+    // 2. Бинарный поиск
     // Гипотеза: O(log N)
     public static int binarySearch(int[] arr, int target) {
         int lo = 0, hi = arr.length - 1;
@@ -28,7 +28,7 @@ public class Algorithms {
         return -1;
     }
 
-    // ---------- 3. Линейный поиск ----------
+    // 3. Линейный поиск
     // Гипотеза: O(N), в среднем N/2, худший — N
     public static int linearSearch(int[] arr, int target) {
         for (int i = 0; i < arr.length; i++) {
@@ -37,7 +37,7 @@ public class Algorithms {
         return -1;
     }
 
-    // ---------- 4. Подсчёт элементов по условию ----------
+    // 4. Подсчёт элементов по условию
     // Гипотеза: O(N) — всегда проходим весь массив
     public static int countGreater(int[] arr, int target) {
         int count = 0;
@@ -47,7 +47,7 @@ public class Algorithms {
         return count;
     }
 
-    // ---------- 5. Самостоятельно: поиск максимума ----------
+    // 5. Самостоятельно: поиск максимума
     // Гипотеза: O(N). Лучший/средний/худший случай по числу сравнений — всегда N-1,
     // но ветвление и кэш могут влиять. Проверим на трёх конфигурациях данных.
     public static int findMax(int[] arr) {
@@ -58,7 +58,7 @@ public class Algorithms {
         return max;
     }
 
-    // ---------- Генераторы данных ----------
+    // Генераторы данных
 
     public static int[] generateRandom(int n, Random rnd) {
         int[] a = new int[n];
@@ -79,7 +79,7 @@ public class Algorithms {
         return a;
     }
 
-    // Убывающий массив — худший случай (каждый раз обновляем max)
+    // Убывающий массив — худший случай (обновляем max)
     public static int[] generateDescending(int n) {
         int[] a = new int[n];
         for (int i = 0; i < n; i++) a[i] = n - i;
